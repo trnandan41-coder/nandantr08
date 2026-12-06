@@ -1,0 +1,31 @@
+
+import random
+
+# Get message from user
+msg = input("Enter the message: ")
+
+# Split message into frames of 3 characters
+frames = [(i, msg[i:i+3]) for i in range(0, len(msg), 3)]
+
+# Display frames with sequence numbers
+print("\nAfter assigning sequence numbers:")
+for seq, text in frames:
+    print(seq, text)
+
+# Shuffle frames randomly
+shuffled = frames.copy()
+random.shuffle(shuffled)
+
+print("\nAFTER SHUFFLING:")
+for seq, text in shuffled:
+    print(seq, text)
+
+# Sort frames using sequence numbers
+shuffled.sort(key=lambda x: x[0])
+
+# Display original message
+print("\nAFTER SORTING:")
+for seq, text in shuffled:
+    print(text, end="")
+
+print()
